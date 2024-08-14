@@ -6,10 +6,15 @@
 }
 
 .plenta-tooltip {
+    cursor: pointer;
+
     &:before {
         display: inline-block;
         content: "*";
-        cursor: pointer;
+    }
+
+    &.no-asterisk:before {
+        display: none;
     }
 }
 

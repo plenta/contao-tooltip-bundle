@@ -13,6 +13,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     modal.innerHTML = r.buffer;
                     modal.classList.add('plenta-modal');
 
+                    console.log(r.classes);
+
                     r.classes.forEach(function (item) {
                         modal.classList.add(item);
                     });

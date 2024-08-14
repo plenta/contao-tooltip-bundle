@@ -47,7 +47,7 @@ class AjaxController extends AbstractController
             $classes = array_merge($classes, $sizeClasses);
         }
 
-        $classes = array_filter($classes);
+        $classes = array_values(array_filter($classes));
 
         return new JsonResponse([
             'buffer' => '<!-- indexer::stop -->'.$buffer.'<!-- indexer::continue -->',
