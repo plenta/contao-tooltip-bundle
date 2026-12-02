@@ -3,49 +3,49 @@
     <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
         <body>
             <trans-unit id="tl_module.overlay_richtext_legend">
-                <target>Overlay-Content: Richtext</target>
+                <source>Overlay-Content: Richtext</source>
             </trans-unit>
             <trans-unit id="tl_module.overlay_html_legend">
-                <target>Overlay-Content: HTML</target>
+                <source>Overlay-Content: HTML</source>
             </trans-unit>
-            <trans-unit id="tl_module.overlay_html_legend">
-                <target>Overlay-Settings</target>
+            <trans-unit id="tl_module.overlay_settings_legend">
+                <source>Overlay-Settings</source>
             </trans-unit>
             <trans-unit id="tl_module.overlay_richtext.0">
-                <target>Richtext-Content</target>
+                <source>Richtext-Content</source>
             </trans-unit>
             <trans-unit id="tl_module.overlay_richtext.1">
-                <target>Add your message and style it via TinyMCE here.</target>
+                <source>Add your message and style it via TinyMCE here.</source>
             </trans-unit>
             <trans-unit id="tl_module.overlay_html.0">
-                <target>HTML-Content</target>
+                <source>HTML-Content</source>
             </trans-unit>
             <trans-unit id="tl_module.overlay_html.1">
-                <target>Add your message and style it via HTML.</target>
+                <source>Add your message and style it via HTML.</source>
             </trans-unit>
             <trans-unit id="tl_module.overlay_loadingTime.0">
-                <target>Loading Time</target>
+                <source>Loading Time</source>
             </trans-unit>
             <trans-unit id="tl_module.overlay_loadingTime.1">
-                <target>Specify the time when the overlay should appear.</target>
+                <source>Specify the time when the overlay should appear.</source>
             </trans-unit>
             <trans-unit id="tl_module.overlay_delay.0">
-                <target>Waiting period (in s)</target>
+                <source>Waiting period (in s)</source>
             </trans-unit>
             <trans-unit id="tl_module.overlay_delay.1">
-                <target>Specify the time in seconds, when the overlay should appear.</target>
+                <source>Specify the time in seconds, when the overlay should appear.</source>
             </trans-unit>
             <trans-unit id="tl_module.overlay_percent.0">
-                <target>Scrolling distance (in %)</target>
+                <source>Scrolling distance (in %)</source>
             </trans-unit>
             <trans-unit id="tl_module.overlay_percent.1">
-                <target>Specify after what scrolling distance the overlay should appear.</target>
+                <source>Specify after what scrolling distance the overlay should appear.</source>
             </trans-unit>
             <trans-unit id="tl_module.overlay_cookie_expires.0">
-                <target>Cookie Expiration (in Days)</target>
+                <source>Cookie Expiration (in Days)</source>
             </trans-unit>
             <trans-unit id="tl_module.overlay_cookie_expires.1">
-                <target>When the overlay is closed, a cookie will be set. You can choose, when the cookie will be deleted.</target>
+                <source>When the overlay is closed, a cookie will be set. You can choose, when the cookie will be deleted.</source>
             </trans-unit>
         </body>
     </file>

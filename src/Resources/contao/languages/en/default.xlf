@@ -3,16 +3,16 @@
     <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
         <body>
             <trans-unit id="MSC.onLeave.0">
-                <target>MouseLeave HTML</target>
+                <source>MouseLeave HTML</source>
             </trans-unit>
             <trans-unit id="MSC.onLoad.0">
-                <target>Page Loading</target>
+                <source>Page Loading</source>
             </trans-unit>
             <trans-unit id="MSC.afterTime.0">
-                <target>After a certain amount of time</target>
+                <source>After a certain amount of time</source>
             </trans-unit>
             <trans-unit id="MSC.afterScroll.0">
-                <target>After scrolling x %</target>
+                <source>After scrolling x %</source>
             </trans-unit>
         </body>
     </file>

@@ -8,7 +8,7 @@
             <trans-unit id="tl_module.overlay_html_legend">
                 <target>Overlay-Inhalt: HTML</target>
             </trans-unit>
-            <trans-unit id="tl_module.overlay_html_legend">
+            <trans-unit id="tl_module.overlay_settings_legend">
                 <target>Overlay-Einstellungen</target>
             </trans-unit>
             <trans-unit id="tl_module.overlay_richtext.0">

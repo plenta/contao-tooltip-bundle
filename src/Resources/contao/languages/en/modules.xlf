@@ -3,16 +3,16 @@
     <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
         <body>
             <trans-unit id="MOD.plenta_tooltip.0">
-                <target>Tooltips</target>
+                <source>Tooltips</source>
             </trans-unit>
             <trans-unit id="MOD.plenta_tooltip.1">
-                <target>Manage tooltips and their content elements</target>
+                <source>Manage tooltips and their content elements</source>
             </trans-unit>
             <trans-unit id="FMD.tooltip_overlay.0">
-                <target>Overlay</target>
+                <source>Overlay</source>
             </trans-unit>
             <trans-unit id="FMD.tooltip_overlay.1">
-                <target>Creates an overlay that covers the whole page</target>
+                <source>Creates an overlay that covers the whole page</source>
             </trans-unit>
         </body>
     </file>

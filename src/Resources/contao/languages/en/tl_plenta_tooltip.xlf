@@ -3,91 +3,133 @@
     <file source-language="en" target-language="en" datatype="plaintext" original="file.ext">
         <body>
             <trans-unit id="tl_plenta_tooltip.title.0">
-                <target>Title</target>
+                <source>Title</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.title.1">
-                <target>Please enter a title.</target>
+                <source>Please enter a title.</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.alias.0">
-                <target>Alias</target>
+                <source>Alias</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.alias.1">
-                <target>The tooltip alias is a unique reference that can be used instead of the numeric tooltip ID.</target>
+                <source>The tooltip alias is a unique reference that can be used instead of the numeric tooltip ID.</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.published.0">
-                <target>Publish tooltip</target>
+                <source>Publish tooltip</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.published.1">
-                <target>Make the tooltip publicly visible.</target>
+                <source>Make the tooltip publicly visible.</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.title_legend">
-                <target>Title settings</target>
+                <source>Title settings</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.published_legend">
-                <target>Publish settings</target>
+                <source>Publish settings</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.copyInsertTag.0">
-                <target>Copy insert tag</target>
+                <source>Copy insert tag</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.copyInsertTag.1">
-                <target>Copy the insert tag to the clipboard</target>
+                <source>Copy the insert tag to the clipboard</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.type.0">
-                <target>Type</target>
+                <source>Type</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.type.1">
-                <target>Please select a type.</target>
+                <source>Please select a type.</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.mode.0">
-                <target>Mode</target>
+                <source>Mode</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.mode.1">
-                <target>Please select a mode.</target>
+                <source>Please select a mode.</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.typeRef.folder">
-                <target>Folder</target>
+                <source>Folder</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.typeRef.content">
-                <target>Content</target>
+                <source>Content</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.modeRef.modal">
-                <target>Modal window</target>
+                <source>Modal window</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.modeRef.tooltip">
-                <target>Tooltip</target>
+                <source>Tooltip</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.tstamp.0">
-                <target>Last modified</target>
+                <source>Last modified</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.cssClass.0">
-                <target>CSS class</target>
+                <source>CSS class</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.cssClass.1">
-                <target>Here you can enter any number of classes.</target>
+                <source>Here you can enter any number of classes.</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.expert_legend">
-                <target>Expert settings</target>
+                <source>Expert settings</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.sizeRef.large">
-                <target>large</target>
+                <source>large</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.sizeRef.medium">
-                <target>medium</target>
+                <source>medium</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.sizeRef.small">
-                <target>small</target>
+                <source>small</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.size.0">
-                <target>Dialog size</target>
+                <source>Dialog size</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.size.1">
-                <target>Here you can select the maximum width of the dialog (the maximum width may vary depending on the browser).</target>
+                <source>Here you can select the maximum width of the dialog (the maximum width may vary depending on the browser).</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.text.0">
-                <target>Link text</target>
+                <source>Link text</source>
             </trans-unit>
             <trans-unit id="tl_plenta_tooltip.text.1">
-                <target>Optional text displayed as the trigger. If empty, an asterisk is shown.</target>
+                <source>Optional text displayed as the trigger. If empty, an asterisk is shown.</source>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.edit.0">
+                <source>Edit tooltip</source>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.edit.1">
+                <source>Edit the content of tooltip ID %s</source>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.editheader.0">
+                <source>Edit tooltip settings</source>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.editheader.1">
+                <source>Edit the settings of tooltip ID %s</source>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.copy.0">
+                <source>Duplicate tooltip</source>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.copy.1">
+                <source>Duplicate tooltip ID %s</source>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.copyChilds.0">
+                <source>Duplicate tooltip with children</source>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.copyChilds.1">
+                <source>Duplicate tooltip ID %s with its children</source>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.cut.0">
+                <source>Move tooltip</source>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.cut.1">
+                <source>Move tooltip ID %s</source>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.delete.0">
+                <source>Delete tooltip</source>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.delete.1">
+                <source>Delete tooltip ID %s</source>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.toggle.0">
+                <source>Publish/unpublish tooltip</source>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.toggle.1">
+                <source>Publish/unpublish tooltip ID %s</source>
             </trans-unit>
         </body>
     </file>

@@ -89,6 +89,48 @@
             <trans-unit id="tl_plenta_tooltip.text.1">
                 <target>Optionaler Text, der als Auslöser angezeigt wird. Ist er leer, wird ein Sternchen angezeigt.</target>
             </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.edit.0">
+                <target>Tooltip bearbeiten</target>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.edit.1">
+                <target>Inhalt von Tooltip ID %s bearbeiten</target>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.editheader.0">
+                <target>Tooltip-Einstellungen bearbeiten</target>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.editheader.1">
+                <target>Einstellungen von Tooltip ID %s bearbeiten</target>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.copy.0">
+                <target>Tooltip duplizieren</target>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.copy.1">
+                <target>Tooltip ID %s duplizieren</target>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.copyChilds.0">
+                <target>Tooltip mit Unterelementen duplizieren</target>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.copyChilds.1">
+                <target>Tooltip ID %s mit Unterelementen duplizieren</target>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.cut.0">
+                <target>Tooltip verschieben</target>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.cut.1">
+                <target>Tooltip ID %s verschieben</target>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.delete.0">
+                <target>Tooltip löschen</target>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.delete.1">
+                <target>Tooltip ID %s löschen</target>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.toggle.0">
+                <target>Tooltip veröffentlichen/unveröffentlichen</target>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.toggle.1">
+                <target>Tooltip ID %s veröffentlichen/unveröffentlichen</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>
