@@ -42,12 +42,12 @@ class Plugin implements BundlePluginInterface, ConfigPluginInterface, RoutingPlu
     public function registerContainerConfiguration(LoaderInterface $loader, array $managerConfig): void
     {
         $loader->load(__DIR__.'/../Resources/config/config.php');
-        $loader->load(__DIR__.'/../Resources/config/config.yml');
+        $loader->load(__DIR__.'/../Resources/config/config.yaml');
     }
 
     public function getRouteCollection(LoaderResolverInterface $resolver, KernelInterface $kernel)
     {
-        $file = __DIR__.'/../Resources/config/routes.yml';
+        $file = __DIR__.'/../Resources/config/routes.yaml';
 
         return $resolver->resolve($file)->load($file);
     }
