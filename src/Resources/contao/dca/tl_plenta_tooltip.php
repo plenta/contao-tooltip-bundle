@@ -46,13 +46,15 @@ $GLOBALS['TL_DCA']['tl_plenta_tooltip'] = [
             ],
         ],
         'operations' => [
-            'edit' => [
-                'href' => 'table=tl_content',
-                'icon' => 'edit.svg',
-            ],
             'editheader' => [
                 'href' => 'act=edit',
-                'icon' => 'header.svg',
+                'icon' => 'edit.svg',
+                'primary' => true,
+            ],
+            'edit' => [
+                'href' => 'table=tl_content',
+                'icon' => version_compare(\Contao\CoreBundle\ContaoCoreBundle::getVersion(), '5.0', '>=') ? 'children.svg' : 'edit.svg',
+                'primary' => true,
             ],
             'copy' => [
                 'href' => 'act=paste&amp;mode=copy',
@@ -73,11 +75,13 @@ $GLOBALS['TL_DCA']['tl_plenta_tooltip'] = [
             ],
             'copyInsertTag' => [
                 'icon' => '/bundles/plentatooltip/img/share.svg',
-                'attributes' => 'onclick="navigator.clipboard.writeText(this.getAttribute(\'data-insert-tag\')); alert(this.getAttribute(\'data-insert-tag\') + \' wurde in die Zwischenablage kopiert.\'); return false;"',
+                'primary' => true,
+                'attributes' => 'onclick="navigator.clipboard.writeText(this.getAttribute(\'data-insert-tag\')); alert(this.getAttribute(\'data-copied-msg\')); return false;"',
             ],
             'toggle' => [
                 'href' => null,
                 'icon' => 'visible.svg',
+                'primary' => true,
                 'attributes' => 'onclick="Backend.getScrollOffset();return AjaxRequest.toggleVisibility(this,%s)"',
                 'button_callback' => ['tl_plenta_tooltip', 'toggleIcon'],
                 'showInHeader' => true,

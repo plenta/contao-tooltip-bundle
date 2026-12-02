@@ -131,6 +131,9 @@
             <trans-unit id="tl_plenta_tooltip.toggle.1">
                 <source>Publish/unpublish tooltip ID %s</source>
             </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.insertTagCopied">
+                <source>%s has been copied to the clipboard.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

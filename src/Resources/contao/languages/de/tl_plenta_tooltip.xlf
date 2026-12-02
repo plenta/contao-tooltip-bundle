@@ -131,6 +131,9 @@
             <trans-unit id="tl_plenta_tooltip.toggle.1">
                 <target>Tooltip ID %s veröffentlichen/unveröffentlichen</target>
             </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.insertTagCopied">
+                <target>%s wurde in die Zwischenablage kopiert.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>
