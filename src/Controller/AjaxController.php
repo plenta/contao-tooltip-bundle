@@ -14,11 +14,10 @@ declare(strict_types=1);
 namespace Plenta\TooltipBundle\Controller;
 
 use Contao\Controller;
-use Contao\StringUtil;
 use Plenta\TooltipBundle\Models\TooltipModel;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 
