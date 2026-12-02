@@ -71,7 +71,10 @@ class TlPlentaTooltip
             return Image::getHtml('bundles/plentatooltip/img/share_.svg', $label).' ';
         }
 
-        $attributes .= ' data-insert-tag="{{plenta_tooltip::'.$row['alias'].'}}"';
+        $insertTag = '{{plenta_tooltip::'.$row['alias'].'}}';
+        $copiedMsg = \sprintf($GLOBALS['TL_LANG']['tl_plenta_tooltip']['insertTagCopied'] ?? '%s', $insertTag);
+
+        $attributes .= ' data-insert-tag="'.$insertTag.'" data-copied-msg="'.StringUtil::specialchars($copiedMsg).'"';
 
         return \sprintf(
             '<a href="%s" title="%s"%s>%s</a> ',
