@@ -74,6 +74,12 @@
             <trans-unit id="tl_plenta_tooltip.expert_legend">
                 <target>Expert settings</target>
             </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.text.0">
+                <target>Link text</target>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.text.1">
+                <target>Optional text displayed as the trigger. If empty, an asterisk is shown.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

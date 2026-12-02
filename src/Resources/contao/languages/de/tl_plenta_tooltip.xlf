@@ -83,6 +83,12 @@
             <trans-unit id="tl_plenta_tooltip.size.1">
                 <target>Hier können Sie die maximale Breite des Dialoges auswählen (Je nach Browser kann die maximale Breite variieren).</target>
             </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.text.0">
+                <target>Linktext</target>
+            </trans-unit>
+            <trans-unit id="tl_plenta_tooltip.text.1">
+                <target>Optionaler Text, der als Auslöser angezeigt wird. Ist er leer, wird ein Sternchen angezeigt.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>
