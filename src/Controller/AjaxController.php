@@ -20,12 +20,14 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-
-#[Route("_plenta")]
+#[Route('_plenta')]
 class AjaxController extends AbstractController
 {
-    #[Route("/tooltip/{id}")]
-    public function getTooltip($id, TranslatorInterface $translator, array $plentaTooltipSizes): JsonResponse
+    /**
+     * @param array<string, array{name?: string, cssClass?: string}> $plentaTooltipSizes
+     */
+    #[Route('/tooltip/{id}')]
+    public function getTooltip(string $id, TranslatorInterface $translator, array $plentaTooltipSizes): JsonResponse
     {
         $tooltip = TooltipModel::findByIdOrAlias($id);
         $buffer = '';
@@ -37,7 +39,7 @@ class AjaxController extends AbstractController
         $classes = explode(' ', $tooltip->cssClass);
 
         if ($tooltip->size && ($size = $plentaTooltipSizes[$tooltip->size] ?? null)) {
-            $sizeClasses = explode(' ', ($size['cssClass'] ?? ''));
+            $sizeClasses = explode(' ', $size['cssClass'] ?? '');
             $classes = array_merge($classes, $sizeClasses);
         }
 
@@ -48,7 +50,7 @@ class AjaxController extends AbstractController
             'buttonText' => $translator->trans(
                 'MSC.close',
                 [],
-                'contao_default'
+                'contao_default',
             ),
             'classes' => $classes,
         ]);

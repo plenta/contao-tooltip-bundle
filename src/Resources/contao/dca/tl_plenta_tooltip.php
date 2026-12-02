@@ -11,9 +11,12 @@ declare(strict_types=1);
  * @link          https://github.com/plenta/
  */
 
+use Contao\CoreBundle\ContaoCoreBundle;
+use Contao\DC_Table;
+
 $GLOBALS['TL_DCA']['tl_plenta_tooltip'] = [
     'config' => [
-        'dataContainer' => \Contao\DC_Table::class,
+        'dataContainer' => DC_Table::class,
         'enableVersioning' => true,
         'sql' => [
             'keys' => [
@@ -53,7 +56,7 @@ $GLOBALS['TL_DCA']['tl_plenta_tooltip'] = [
             ],
             'edit' => [
                 'href' => 'table=tl_content',
-                'icon' => version_compare(\Contao\CoreBundle\ContaoCoreBundle::getVersion(), '5.0', '>=') ? 'children.svg' : 'edit.svg',
+                'icon' => version_compare(ContaoCoreBundle::getVersion(), '5.0', '>=') ? 'children.svg' : 'edit.svg',
                 'primary' => true,
             ],
             'copy' => [
@@ -163,6 +166,6 @@ $GLOBALS['TL_DCA']['tl_plenta_tooltip'] = [
             'inputType' => 'text',
             'eval' => ['tl_class' => 'w50'],
             'sql' => "varchar(255) NOT NULL default ''",
-        ]
+        ],
     ],
 ];

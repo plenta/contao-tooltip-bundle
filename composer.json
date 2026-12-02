@@ -17,15 +17,32 @@
         "source":"https://github.com/plenta/contao-tooltip-bundle"
     },
     "require":{
-        "php":"^8.1",
-        "contao/core-bundle": "^5.3"
+        "php":"^8.3",
+        "contao/core-bundle": "^5.3",
+        "contao/manager-plugin": "^2.3.1",
+        "doctrine/dbal": "^3.7 || ^4.3",
+        "symfony/asset": "^6.4 || ^7.4",
+        "symfony/config": "^6.4 || ^7.4",
+        "symfony/dependency-injection": "^6.4 || ^7.4",
+        "symfony/filesystem": "^6.4 || ^7.4",
+        "symfony/framework-bundle": "^6.4 || ^7.4",
+        "symfony/http-foundation": "^6.4 || ^7.4",
+        "symfony/http-kernel": "^6.4 || ^7.4",
+        "symfony/routing": "^6.4 || ^7.4",
+        "symfony/translation-contracts": "^3.0"
     },
     "require-dev": {
         "contao/manager-bundle": "^5.3",
-        "friendsofphp/php-cs-fixer": "^v3.38.2"
+        "friendsofphp/php-cs-fixer": "^v3.38.2",
+        "plenta/contao-build-tools": "dev-main"
     },
     "extra": {
-        "contao-manager-plugin": "Plenta\\TooltipBundle\\ContaoManager\\Plugin"
+        "contao-manager-plugin": "Plenta\\TooltipBundle\\ContaoManager\\Plugin",
+        "contao-build-tools": {
+            "stylelint-sources": [],
+            "eslint-sources": [],
+            "biome-sources": []
+        }
     },
     "autoload": {
         "psr-4": {
@@ -38,7 +55,8 @@
             "contao-components/installer": true,
             "contao/manager-plugin": true,
             "contao-community-alliance/composer-plugin": true,
-            "php-http/discovery": true
+            "php-http/discovery": true,
+            "plenta/contao-build-tools": true
         }
     }
 }

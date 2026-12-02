@@ -29,32 +29,32 @@ use Plenta\TooltipBundle\Models\TooltipModel;
 
 class TlPlentaTooltip
 {
-    protected Slug $slug;
-    protected array $plentaTooltipSizes;
-
-    public function __construct(Slug $slug, array $plentaTooltipSizes)
-    {
-        $this->slug = $slug;
-        $this->plentaTooltipSizes = $plentaTooltipSizes;
+    /**
+     * @param array<string, array{name?: string, cssClass?: string}> $plentaTooltipSizes
+     */
+    public function __construct(
+        protected Slug $slug,
+        protected array $plentaTooltipSizes,
+    ) {
     }
 
     /**
      * @Callback(table="tl_plenta_tooltip", target="fields.alias.save")
      */
-    public function onAliasSave(string $varValue, DataContainer $dc)
+    public function onAliasSave(string $varValue, DataContainer $dc): string
     {
-        $doesAliasExist = fn ($alias) => (bool) TooltipModel::countBy(['alias = ?', 'id != ?'], [$alias, $dc->id]);
+        $doesAliasExist = static fn ($alias) => (bool) TooltipModel::countBy(['alias = ?', 'id != ?'], [$alias, $dc->id]);
 
         if (empty($varValue)) {
             $varValue = $this->slug->generate(
                 $dc->activeRecord->title,
                 [],
-                $doesAliasExist
+                $doesAliasExist,
             );
         } elseif (preg_match('/^[1-9]\d*$/', $varValue)) {
-            throw new \Exception(sprintf($GLOBALS['TL_LANG']['ERR']['aliasNumeric'], $varValue));
+            throw new \Exception(\sprintf($GLOBALS['TL_LANG']['ERR']['aliasNumeric'], $varValue));
         } elseif ($doesAliasExist($varValue)) {
-            throw new \Exception(sprintf($GLOBALS['TL_LANG']['ERR']['aliasExists'], $varValue));
+            throw new \Exception(\sprintf($GLOBALS['TL_LANG']['ERR']['aliasExists'], $varValue));
         }
 
         return $varValue;
@@ -62,103 +62,87 @@ class TlPlentaTooltip
 
     /**
      * @Callback(table="tl_plenta_tooltip", target="list.operations.copyInsertTag.button")
+     *
+     * @param array<string, mixed> $row
      */
-    public function onCopyInsertTagButton(
-        array $row,
-        ?string $href,
-        string $label,
-        string $title,
-        ?string $icon,
-        string $attributes
-    ): string {
+    public function onCopyInsertTagButton(array $row, string|null $href, string $label, string $title, string|null $icon, string $attributes): string
+    {
         if ('folder' === $row['type']) {
             return Image::getHtml('bundles/plentatooltip/img/share_.svg', $label).' ';
         }
 
         $attributes .= ' data-insert-tag="{{plenta_tooltip::'.$row['alias'].'}}"';
 
-        return sprintf(
+        return \sprintf(
             '<a href="%s" title="%s"%s>%s</a> ',
             Backend::addToUrl($href.'&amp;id='.$row['id']),
             StringUtil::specialchars($title),
             $attributes,
-            Image::getHtml($icon, $label)
+            Image::getHtml($icon, $label),
         );
     }
 
     /**
      * @Callback(table="tl_plenta_tooltip", target="list.operations.edit.button")
+     *
+     * @param array<string, mixed> $row
      */
-    public function onEditButton(
-        array $row,
-        ?string $href,
-        string $label,
-        string $title,
-        ?string $icon,
-        string $attributes
-    ): string {
+    public function onEditButton(array $row, string|null $href, string $label, string $title, string|null $icon, string $attributes): string
+    {
         if ('folder' === $row['type']) {
             $icon = 'edit_.svg';
 
             return Image::getHtml($icon, $label).' ';
         }
 
-        return sprintf(
+        return \sprintf(
             '<a href="%s" title="%s"%s>%s</a> ',
             Backend::addToUrl($href.'&amp;id='.$row['id']),
             StringUtil::specialchars($title),
             $attributes,
-            Image::getHtml($icon, $label)
+            Image::getHtml($icon, $label),
         );
     }
 
     /**
      * @Callback(table="tl_plenta_tooltip", target="list.operations.copyChilds.button")
+     *
+     * @param array<string, mixed> $row
      */
-    public function onCopyChildsButton(
-        array $row,
-        ?string $href,
-        string $label,
-        string $title,
-        ?string $icon,
-        string $attributes
-    ): string {
+    public function onCopyChildsButton(array $row, string|null $href, string $label, string $title, string|null $icon, string $attributes): string
+    {
         if ('folder' !== $row['type']) {
             $icon = 'copychilds_.svg';
 
             return Image::getHtml($icon, $label).' ';
         }
 
-        return sprintf(
+        return \sprintf(
             '<a href="%s" title="%s"%s>%s</a> ',
             Backend::addToUrl($href.'&amp;id='.$row['id']),
             StringUtil::specialchars($title),
             $attributes,
-            Image::getHtml($icon, $label)
+            Image::getHtml($icon, $label),
         );
     }
 
     /**
      * @Callback(table="tl_plenta_tooltip", target="list.operations.toggle.button")
      *
-     * @param mixed $row
-     * @param mixed $href
-     * @param mixed $label
-     * @param mixed $title
-     * @param mixed $icon
-     * @param mixed $attributes
+     * @param array<string, mixed> $row
      */
-    public function toggleIcon($row, $href, $label, $title, $icon, $attributes)
+    public function toggleIcon(array $row, string|null $href, string $label, string $title, string|null $icon, string $attributes): string
     {
         if ('folder' === $row['type']) {
             return Image::getHtml($icon, $label).' ';
         }
 
         if (Input::get('tid')) {
-            $this->toggleVisibility(Input::get('tid'), 1 == Input::get('state'), \func_num_args() <= 12 ? null : func_get_arg(12));
+            $this->toggleVisibility(Input::get('tid'), 1 === Input::get('state'), \func_num_args() <= 12 ? null : func_get_arg(12));
             Backend::redirect(Backend::getReferer());
         }
 
+        /** @var BackendUser $user */
         $user = BackendUser::getInstance();
 
         // Check permissions AFTER checking the tid, so hacking attempts are logged
@@ -177,11 +161,10 @@ class TlPlentaTooltip
 
     /**
      * Disable/enable a tooltip.
-     *
-     * @param mixed $intId
      */
-    public function toggleVisibility($intId, bool $blnVisible, DataContainer $dc = null): void
+    public function toggleVisibility(int|string $intId, bool $blnVisible, DataContainer|null $dc = null): void
     {
+        /** @var BackendUser $user */
         $user = BackendUser::getInstance();
 
         // Set the ID and action
@@ -211,7 +194,8 @@ class TlPlentaTooltip
 
         $objRow = Database::getInstance()->prepare('SELECT * FROM tl_plenta_tooltip WHERE id=?')
             ->limit(1)
-            ->execute($intId);
+            ->execute($intId)
+        ;
 
         if ($objRow->numRows < 1) {
             throw new AccessDeniedException('Invalid tooltip ID "'.$intId.'".');
@@ -241,10 +225,11 @@ class TlPlentaTooltip
 
         // Update the database
         Database::getInstance()->prepare("UPDATE tl_plenta_tooltip SET tstamp=$time, published='".($blnVisible ? '1' : '0')."' WHERE id=?")
-            ->execute($intId);
+            ->execute($intId)
+        ;
 
         if ($dc) {
-            $dc->activeRecord->tstamp = $time;
+            $dc->activeRecord->tstamp = (string) $time;
             $dc->activeRecord->published = ($blnVisible ? '1' : '');
         }
 
@@ -270,10 +255,9 @@ class TlPlentaTooltip
     /**
      * @Callback(table="tl_plenta_tooltip", target="list.label.label")
      *
-     * @param mixed $row
-     * @param mixed $label
+     * @param array<string, mixed> $row
      */
-    public function addIcon($row, $label)
+    public function addIcon(array $row, string $label): string
     {
         $image = 'folder' === $row['type'] ? 'folderC' : 'articles';
 
@@ -281,10 +265,10 @@ class TlPlentaTooltip
             $image .= '_1';
         }
 
-        $attributes = sprintf(
+        $attributes = \sprintf(
             'data-icon="%s" data-icon-disabled="%s"',
             Image::getPath(str_replace('_1', '', $image)),
-            Image::getPath(str_replace('_1', '', $image).('content' === $row['type'] ? '_1' : ''))
+            Image::getPath(str_replace('_1', '', $image).('content' === $row['type'] ? '_1' : '')),
         );
 
         return Image::getHtml($image.'.svg', '', $attributes).' '.$label;
@@ -292,8 +276,10 @@ class TlPlentaTooltip
 
     /**
      * @Callback(table="tl_plenta_tooltip", target="fields.size.options")
+     *
+     * @return list<string>
      */
-    public function getSizeOptions()
+    public function getSizeOptions(): array
     {
         return array_keys($this->plentaTooltipSizes);
     }

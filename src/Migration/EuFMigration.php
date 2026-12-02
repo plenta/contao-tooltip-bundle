@@ -1,12 +1,21 @@
 <?php
 
+declare(strict_types=1);
+
+/**
+ * Plenta Tooltip Bundle for Contao Open Source CMS
+ *
+ * @copyright     Copyright (c) 2023, Plenta.io
+ * @author        Plenta.io <https://plenta.io>
+ * @license       LGPL
+ * @link          https://github.com/plenta/
+ */
+
 namespace Plenta\TooltipBundle\Migration;
 
-use Composer\InstalledVersions;
 use Contao\CoreBundle\Migration\AbstractMigration;
 use Contao\CoreBundle\Migration\MigrationResult;
 use Doctrine\DBAL\Connection;
-use Plenta\TooltipBundle\Controller\OverlayController;
 
 class EuFMigration extends AbstractMigration
 {
@@ -26,7 +35,7 @@ class EuFMigration extends AbstractMigration
             return false;
         }
 
-        if (!array_key_exists('type', $schemaManager->listTableColumns('tl_module'))) {
+        if (!\array_key_exists('type', $schemaManager->listTableColumns('tl_module'))) {
             return false;
         }
 
@@ -35,10 +44,7 @@ class EuFMigration extends AbstractMigration
 
     public function run(): MigrationResult
     {
-        $this->connection->prepare('UPDATE tl_module SET type = :type WHERE type = :overlay')->executeQuery([
-            'overlay' => 'euf_overlay',
-            'type' => OverlayController::TYPE,
-        ]);
+        $this->connection->prepare('UPDATE tl_module SET type = :type WHERE type = :overlay')->executeQuery();
 
         return $this->createResult(true);
     }

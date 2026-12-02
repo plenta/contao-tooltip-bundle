@@ -19,17 +19,14 @@ use Symfony\Component\Asset\Packages;
 
 class InsertTagListener
 {
-    protected Packages $packages;
-
-    public function __construct(Packages $packages)
+    public function __construct(protected Packages $packages)
     {
-        $this->packages = $packages;
     }
 
     /**
      * @Hook("replaceInsertTags")
      */
-    public function onReplaceInsertTags(string $insertTag)
+    public function onReplaceInsertTags(string $insertTag): false|string
     {
         $chunks = explode('::', $insertTag);
 

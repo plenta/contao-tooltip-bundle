@@ -15,12 +15,16 @@ namespace Plenta\TooltipBundle\Models;
 
 use Contao\ContentModel;
 use Contao\Model;
+use Contao\Model\Collection;
 
 class TooltipModel extends Model
 {
     protected static $strTable = 'tl_plenta_tooltip';
 
-    public function getContentElements()
+    /**
+     * @return Collection<ContentModel>|null
+     */
+    public function getContentElements(): Collection|null
     {
         return ContentModel::findPublishedByPidAndTable($this->id, self::$strTable);
     }
