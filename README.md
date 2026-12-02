@@ -1,7 +1,7 @@
-# Contao Modal / Dialog / Tooltip 
+# Contao Modal / Dialog / Tooltip  / Overlay
 
-Easy way to get editor friendly additional information as a tooltip/modal popup/dialog.  
-Add tooltips/modal/dialog next to a lot of elements.  
+Easy way to get editor friendly additional information as a tooltip/modal, popup/dialog or overlay.  
+Add tooltips/modal/dialog/overlay next to a lot of elements.  
 
 Elements will be loaded by ajax.
 
@@ -24,8 +24,8 @@ composer require plenta/contao-tooltip-bundle
 
 ## System requirements
 
-- PHP: `^7.4 || ^8.0`
-- Contao: `^4.13` (later for Contao 5)
+- PHP: `^8.0`
+- Contao: `^4.13 || ^5.3` (later for Contao 5)
 
 ## Settings
 ### Modal Popup Width Configuration
