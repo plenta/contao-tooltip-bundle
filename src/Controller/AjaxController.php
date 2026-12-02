@@ -21,16 +21,11 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * @Route("_plenta")
- */
+
+#[Route("_plenta")]
 class AjaxController extends AbstractController
 {
-    /**
-     * @Route("/tooltip/{id}")
-     *
-     * @param mixed $id
-     */
+    #[Route("/tooltip/{id}")]
     public function getTooltip($id, TranslatorInterface $translator, array $plentaTooltipSizes): JsonResponse
     {
         $tooltip = TooltipModel::findByIdOrAlias($id);

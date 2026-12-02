@@ -1,5 +1,5 @@
 plenta_tooltip:
     resource: ../../Controller
-    type: annotation
+    type: attribute
     defaults:
         _scope: "frontend"
