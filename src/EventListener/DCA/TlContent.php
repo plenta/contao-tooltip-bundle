@@ -13,15 +13,13 @@ declare(strict_types=1);
 
 namespace Plenta\TooltipBundle\EventListener\DCA;
 
-use Contao\CoreBundle\ServiceAnnotation\Callback;
+use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\Input;
 use Plenta\TooltipBundle\Models\TooltipModel;
 
 class TlContent
 {
-    /**
-     * @Callback(table="tl_content", target="config.onload")
-     */
+    #[AsCallback(table: 'tl_content', target: 'config.onload')]
     public function onLoad(): void
     {
         if ('plenta_tooltip' !== Input::get('do')) {

@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Plenta\TooltipBundle\EventListener\Hooks;
 
-use Contao\CoreBundle\ServiceAnnotation\Hook;
+use Contao\CoreBundle\DependencyInjection\Attribute\AsHook;
 use Plenta\TooltipBundle\Models\TooltipModel;
 use Symfony\Component\Asset\Packages;
 
@@ -23,9 +23,7 @@ class InsertTagListener
     {
     }
 
-    /**
-     * @Hook("replaceInsertTags")
-     */
+    #[AsHook('replaceInsertTags')]
     public function onReplaceInsertTags(string $insertTag): false|string
     {
         $chunks = explode('::', $insertTag);

@@ -15,8 +15,8 @@ namespace Plenta\TooltipBundle\EventListener\DCA;
 
 use Contao\Backend;
 use Contao\BackendUser;
+use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\CoreBundle\Exception\AccessDeniedException;
-use Contao\CoreBundle\ServiceAnnotation\Callback;
 use Contao\CoreBundle\Slug\Slug;
 use Contao\Database;
 use Contao\DataContainer;
@@ -38,9 +38,7 @@ class TlPlentaTooltip
     ) {
     }
 
-    /**
-     * @Callback(table="tl_plenta_tooltip", target="fields.alias.save")
-     */
+    #[AsCallback(table: 'tl_plenta_tooltip', target: 'fields.alias.save')]
     public function onAliasSave(string $varValue, DataContainer $dc): string
     {
         $doesAliasExist = static fn ($alias) => (bool) TooltipModel::countBy(['alias = ?', 'id != ?'], [$alias, $dc->id]);
@@ -61,10 +59,9 @@ class TlPlentaTooltip
     }
 
     /**
-     * @Callback(table="tl_plenta_tooltip", target="list.operations.copyInsertTag.button")
-     *
      * @param array<string, mixed> $row
      */
+    #[AsCallback(table: 'tl_plenta_tooltip', target: 'list.operations.copyInsertTag.button')]
     public function onCopyInsertTagButton(array $row, string|null $href, string $label, string $title, string|null $icon, string $attributes): string
     {
         if ('folder' === $row['type']) {
@@ -86,10 +83,9 @@ class TlPlentaTooltip
     }
 
     /**
-     * @Callback(table="tl_plenta_tooltip", target="list.operations.edit.button")
-     *
      * @param array<string, mixed> $row
      */
+    #[AsCallback(table: 'tl_plenta_tooltip', target: 'list.operations.edit.button')]
     public function onEditButton(array $row, string|null $href, string $label, string $title, string|null $icon, string $attributes): string
     {
         if ('folder' === $row['type']) {
@@ -108,10 +104,9 @@ class TlPlentaTooltip
     }
 
     /**
-     * @Callback(table="tl_plenta_tooltip", target="list.operations.copyChilds.button")
-     *
      * @param array<string, mixed> $row
      */
+    #[AsCallback(table: 'tl_plenta_tooltip', target: 'list.operations.copyChilds.button')]
     public function onCopyChildsButton(array $row, string|null $href, string $label, string $title, string|null $icon, string $attributes): string
     {
         if ('folder' !== $row['type']) {
@@ -130,10 +125,9 @@ class TlPlentaTooltip
     }
 
     /**
-     * @Callback(table="tl_plenta_tooltip", target="list.operations.toggle.button")
-     *
      * @param array<string, mixed> $row
      */
+    #[AsCallback(table: 'tl_plenta_tooltip', target: 'list.operations.toggle.button')]
     public function toggleIcon(array $row, string|null $href, string $label, string $title, string|null $icon, string $attributes): string
     {
         if ('folder' === $row['type']) {
@@ -256,10 +250,9 @@ class TlPlentaTooltip
     }
 
     /**
-     * @Callback(table="tl_plenta_tooltip", target="list.label.label")
-     *
      * @param array<string, mixed> $row
      */
+    #[AsCallback(table: 'tl_plenta_tooltip', target: 'list.label.label')]
     public function addIcon(array $row, string $label): string
     {
         $image = 'folder' === $row['type'] ? 'folderC' : 'articles';
@@ -278,10 +271,9 @@ class TlPlentaTooltip
     }
 
     /**
-     * @Callback(table="tl_plenta_tooltip", target="fields.size.options")
-     *
      * @return list<string>
      */
+    #[AsCallback(table: 'tl_plenta_tooltip', target: 'fields.size.options')]
     public function getSizeOptions(): array
     {
         return array_keys($this->plentaTooltipSizes);
