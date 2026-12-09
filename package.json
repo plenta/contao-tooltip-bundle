@@ -1,28 +1,26 @@
 {
+    "type": "module",
     "devDependencies": {
-        "@babel/plugin-transform-runtime": "^7.19.6",
-        "@symfony/webpack-encore": "^4.1.2",
-        "autoprefixer": "^10.4.14",
-        "browser-sync-webpack-plugin": "^2.3.0",
-        "copy-webpack-plugin": "^11.0.0",
-        "core-js": "^3.26.1",
-        "file-loader": "^6.2.0",
-        "mime": "^3.0.0",
-        "postcss-loader": "^7.3.0",
-        "regenerator-runtime": "^0.13.7",
-        "sass": "^1.51.0",
-        "sass-loader": "^13.2.0",
-        "stylelint": "^14.16.0",
-        "stylelint-config-standard-scss": "^6.1.0",
-        "webpack-notifier": "^1.15.0"
+        "@babel/core": "^8.1.5",
+        "@babel/preset-env": "^8.1.5",
+        "@symfony/webpack-encore": "^7.2.1",
+        "autoprefixer": "^10.7.1",
+        "postcss": "^8.5.34",
+        "postcss-loader": "^8.2.2",
+        "sass": "^1.109.0",
+        "sass-loader": "^17.1.1",
+        "stylelint": "^18.2.0",
+        "stylelint-config-standard-scss": "^18.0.0",
+        "webpack": "^5.113.0",
+        "webpack-cli": "^7.3.3"
     },
     "license": "UNLICENSED",
     "private": true,
     "scripts": {
-        "dev-server": "encore dev-server --config-name default",
-        "dev": "encore dev  --config-name default",
-        "watch": "encore dev --watch  --config-name default",
-        "build": "encore production --progress  --config-name default"
+        "dev-server": "encore dev-server",
+        "dev": "encore dev",
+        "watch": "encore dev --watch",
+        "build": "encore production --progress"
     },
     "browserslist": [
         "last 3 version",
@@ -44,13 +42,10 @@
     "stylelint": {
         "extends": "stylelint-config-standard-scss",
         "rules": {
-            "indentation": 4,
-            "string-quotes": null,
             "unit-disallowed-list": [
                 "rem"
             ],
             "selector-pseudo-element-colon-notation": "single",
-            "selector-list-comma-newline-after": null,
             "selector-class-pattern": [
                 "(^([a-z][a-z0-9]*)([-|_][a-z0-9]+)*$)",
                 {
@@ -60,12 +55,12 @@
             "scss/dollar-variable-empty-line-before": [
                 "always",
                 {
-                    "execept": [
-                        "first-nested"
-                    ],
                     "ignore": [
                         "after-comment",
                         "inside-single-line-block"
+                    ],
+                    "except": [
+                        "first-nested"
                     ]
                 }
             ],
