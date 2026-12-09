@@ -4,7 +4,15 @@ document.addEventListener('DOMContentLoaded', function () {
     let tooltips = document.querySelectorAll('.plenta-tooltip');
 
     tooltips.forEach(function (tooltip) {
-        tooltip.addEventListener('click', function () {
+        tooltip.addEventListener('click', open);
+        tooltip.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                open();
+            }
+        });
+
+        function open() {
             let modal = document.querySelector('#plenta-modal-' + tooltip.dataset.id);
             if (!modal) {
                 fetch('/_plenta/tooltip/' + tooltip.dataset.id).then(r => r.json()).then(r => {
@@ -32,6 +40,6 @@ document.addEventListener('DOMContentLoaded', function () {
             } else {
                 modal.showModal();
             }
-        });
+        }
     });
 });

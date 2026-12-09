@@ -13,8 +13,7 @@ declare(strict_types=1);
 
 namespace Plenta\TooltipBundle\EventListener\Hooks;
 
-use Contao\CoreBundle\DependencyInjection\Attribute\AsHook;
-use Plenta\TooltipBundle\Models\TooltipModel;
+use Contao\CoreBundle\DependencyInjection\Attribute\AsHook;use Plenta\TooltipBundle\Models\TooltipModel;
 use Symfony\Component\Asset\Packages;
 
 class InsertTagListener
@@ -34,7 +33,7 @@ class InsertTagListener
             if ($tooltip && $tooltip->published && $tooltip->getContentElements()) {
                 $this->includeAssets();
 
-                return '<span class="plenta-tooltip'.($tooltip->text ? ' no-asterisk' : '').'" data-id="'.$tooltip->id.'">'.$tooltip->text.'</span>';
+                return '<span class="plenta-tooltip'.($tooltip->text ? ' no-asterisk' : '').'" data-id="'.$tooltip->id.'" role="button" tabindex="0" aria-haspopup="dialog">'.$tooltip->text.'</span>';
             }
 
             return '';
