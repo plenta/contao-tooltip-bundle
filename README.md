@@ -26,10 +26,12 @@ Search for **tooltip**, **dialog** or **modal** and you will find this extension
 composer require plenta/contao-tooltip-bundle
 ```
 
-## System requirements
+### Which version is right for you?
 
-- PHP: `^8.3`
-- Contao: `^5.3`
+| Contao version  | PHP version   | Bundle version  |
+|-----------------|---------------|-----------------|
+| 4.13.* / 5.3.*  | 8.1 or higher | 1.1.*           |
+| 5.3.0 or higher | 8.3 or higher | 1.2.0 or higher |
 
 ## Settings
 ### Modal Popup Width Configuration
